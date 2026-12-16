@@ -21,7 +21,7 @@ export const Scene4: React.FC = () => {
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', top: 300, left: 40, right: 40}}>
-        <KineticLine words={['الذكاء', 'الاصطناعي', 'ينتقل']} start={T.line} size={70} weight={800} color={C.muted} />
+        <KineticLine words={['الذكاء', 'الاصطناعي', 'ينتقل']} start={T.line} size={70} weight={800} color={C.inkMuted} />
       </div>
       {/* light rays */}
       <div style={{position: 'absolute', left: 540 - 700, top: cy - 700, width: 1400, height: 1400, borderRadius: '50%', background: `conic-gradient(from ${spin}deg, transparent 0deg, rgba(108,123,255,0.22) 20deg, transparent 40deg, transparent 90deg, rgba(180,92,255,0.2) 110deg, transparent 130deg, transparent 180deg, rgba(67,198,255,0.2) 200deg, transparent 220deg, transparent 270deg, rgba(108,123,255,0.2) 290deg, transparent 310deg)`, opacity: 0.4 + glow * 0.6, maskImage: 'radial-gradient(circle, black 20%, transparent 70%)', WebkitMaskImage: 'radial-gradient(circle, black 20%, transparent 70%)'}} />
@@ -49,7 +49,7 @@ export const Scene4: React.FC = () => {
           color: 'transparent',
           opacity: qIn * (1 - qOut),
           transform: `scale(${interpolate(qIn, [0, 1], [0.4, 1]) * (1 - qOut * 0.6)}) rotateZ(${qOut * 90}deg) translateY(${Math.sin(f / 12) * 10}px)`,
-          filter: `drop-shadow(0 0 40px rgba(130,110,255,0.8)) blur(${qOut * 20}px)`,
+          filter: `drop-shadow(0 20px 40px rgba(80,70,230,0.35)) blur(${qOut * 20}px)`,
         }}
       >
         ؟
@@ -63,7 +63,7 @@ export const Scene4: React.FC = () => {
             <stop offset="100%" stopColor="#C05CFF" />
           </linearGradient>
         </defs>
-        <circle cx="300" cy="300" r="210" fill={`rgba(108,123,255,${0.12 * ring})`} stroke="url(#cg)" strokeWidth="16" strokeDasharray={2 * Math.PI * 210} strokeDashoffset={2 * Math.PI * 210 * (1 - ring)} strokeLinecap="round" transform="rotate(-90 300 300)" style={{filter: `drop-shadow(0 0 ${30 * glow}px #7A6BFF)`}} />
+        <circle cx="300" cy="300" r="210" fill={`rgba(78,70,235,${0.95 * check})`} stroke="url(#cg)" strokeWidth="16" strokeDasharray={2 * Math.PI * 210} strokeDashoffset={2 * Math.PI * 210 * (1 - ring)} strokeLinecap="round" transform="rotate(-90 300 300)" style={{filter: `drop-shadow(0 0 ${30 * glow}px #7A6BFF)`}} />
         <path d="M195 305 L270 380 L410 225" fill="none" stroke="#fff" strokeWidth="34" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="330" strokeDashoffset={330 * (1 - check)} style={{filter: `drop-shadow(0 0 ${8 + 30 * glow}px #9fd8ff) drop-shadow(0 0 ${50 * glow}px #7A6BFF)`}} />
       </svg>
       {/* burst particles */}
@@ -75,9 +75,9 @@ export const Scene4: React.FC = () => {
           return <div key={i} style={{position: 'absolute', left: 540 + Math.cos(a) * d - s / 2, top: cy + Math.sin(a) * d - s / 2, width: s, height: s, borderRadius: '50%', background: i % 2 ? '#43C6FF' : '#B45CFF', boxShadow: `0 0 ${s * 3}px ${i % 2 ? '#43C6FF' : '#B45CFF'}`, opacity: 1 - burst}} />;
         })}
       {/* shockwave */}
-      {burst > 0 && burst < 1 && <div style={{position: 'absolute', left: 540 - 300, top: cy - 300, width: 600, height: 600, borderRadius: '50%', border: '6px solid rgba(160,190,255,0.8)', transform: `scale(${0.7 + burst * 1.4})`, opacity: 1 - burst}} />}
+      {burst > 0 && burst < 1 && <div style={{position: 'absolute', left: 540 - 300, top: cy - 300, width: 600, height: 600, borderRadius: '50%', border: '6px solid rgba(90,90,240,0.7)', transform: `scale(${0.7 + burst * 1.4})`, opacity: 1 - burst}} />}
       <div style={{position: 'absolute', top: 1340, left: 40, right: 40}}>
-        <KineticLine words={['من', 'الإجابة']} start={T.words[0]} size={104} color="#C9CFEA" stagger={4} />
+        <KineticLine words={['من', 'الإجابة']} start={T.words[0]} size={104} color={C.inkMuted} stagger={4} />
         <KineticLine words={['إلى', {t: 'التنفيذ', hl: true}]} start={T.words[1]} size={136} style="slam" stagger={8} />
       </div>
     </AbsoluteFill>

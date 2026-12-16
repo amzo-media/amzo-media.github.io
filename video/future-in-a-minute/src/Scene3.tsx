@@ -66,7 +66,7 @@ const Chat: React.FC = () => {
           overflow: 'hidden',
           background: '#0B141A',
           border: '2px solid rgba(150,165,255,0.3)',
-          boxShadow: '0 40px 100px rgba(0,0,0,0.7), 0 0 80px rgba(108,123,255,0.45)',
+          boxShadow: '0 40px 90px rgba(30,25,80,0.4), 0 0 60px rgba(108,123,255,0.35)',
           display: 'flex',
           flexDirection: 'column',
           direction: 'rtl',
@@ -203,7 +203,7 @@ export const Scene3: React.FC = () => {
           })}
         </div>
         <div style={{opacity: move, width: move * 150, overflow: 'hidden', display: 'flex'}}>
-          <Pill style={{fontSize: 32, padding: '6px 22px', whiteSpace: 'nowrap'}} color={C.violet}>ميتا</Pill>
+          <Pill style={{fontSize: 32, padding: '6px 22px', whiteSpace: 'nowrap'}} color={'#7A3CF0'}>ميتا</Pill>
         </div>
       </div>
       <div style={{position: 'absolute', top: 420, left: 40, right: 40}}>
@@ -215,7 +215,7 @@ export const Scene3: React.FC = () => {
           const p = interpolate(f, [T.chips[i], T.chips[i] + 10], [0, 1], {...clamp, easing: ease});
           return (
             <div key={c} style={{opacity: p, transform: `translateY(${(1 - p) * 20}px)`}}>
-              <Pill style={{fontSize: 30, padding: '6px 22px'}} color={i === 0 ? '#25D366' : C.cyan}>{c}</Pill>
+              <Pill style={{fontSize: 30, padding: '6px 22px'}} color={i === 0 ? '#12A150' : '#2E7BFF'}>{c}</Pill>
             </div>
           );
         })}

@@ -1,5 +1,7 @@
 export const C = {
-  bg: '#000000',
+  bg: '#F4EFE6',
+  ink: '#14162E',
+  inkMuted: '#5D6286',
   blue: '#2F6BFF',
   cyan: '#43C6FF',
   indigo: '#6C63FF',
@@ -12,5 +14,5 @@ export const C = {
   ok: '#3BE8B0',
   urgent: '#FF5A7A',
 };
-export const GRAD = 'linear-gradient(100deg, #43C6FF 0%, #6C7BFF 45%, #B45CFF 100%)';
-export const GRAD_V = 'linear-gradient(180deg, #43C6FF 0%, #7A6BFF 55%, #B45CFF 100%)';
+export const GRAD = 'linear-gradient(100deg, #1C8CFF 0%, #4E5BF2 45%, #9A3CF0 100%)';
+export const GRAD_V = 'linear-gradient(180deg, #1C8CFF 0%, #5A4FF0 55%, #9A3CF0 100%)';

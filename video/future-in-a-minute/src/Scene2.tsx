@@ -273,8 +273,8 @@ export const Scene2: React.FC = () => {
       {/* step chips */}
       <div style={{position: 'absolute', top: 680, width: '100%', display: 'flex', justifyContent: 'center', opacity: interpolate(f, [T.panelA + 4, T.panelA + 18], [0, 1], clamp)}}>
         <div key={step} style={{transform: `translateY(${interpolate(f - [T.panelA, T.swapB, T.swapC][step], [0, 10], [20, 0], clamp)}px)`, opacity: interpolate(f - [T.panelA, T.swapB, T.swapC][step], [0, 8], [0, 1], clamp)}}>
-          <Pill color={C.violet}>
-            <span style={{fontFamily: LAT, fontWeight: 800, fontSize: 28, color: C.cyan}}>0{step + 1}</span>
+          <Pill color={'#7A3CF0'}>
+            <span style={{fontFamily: LAT, fontWeight: 800, fontSize: 28, color: '#2E7BFF'}}>0{step + 1}</span>
             {steps[step]}
           </Pill>
         </div>

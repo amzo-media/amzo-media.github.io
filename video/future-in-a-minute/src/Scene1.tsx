@@ -143,7 +143,7 @@ const FlyNotif: React.FC<{i: number}> = ({i}) => {
           borderRadius: 30,
           background: 'linear-gradient(135deg, rgb(40,52,120), rgb(30,18,70))',
           border: '2px solid rgba(140,160,255,0.45)',
-          boxShadow: '0 0 40px rgba(108,123,255,0.55)',
+          boxShadow: '0 14px 34px rgba(40,30,110,0.35), 0 0 30px rgba(108,123,255,0.35)',
           display: 'flex',
           alignItems: 'center',
           gap: 18,
@@ -182,11 +182,11 @@ export const Scene1: React.FC = () => {
           fontFamily: AR,
           fontWeight: 700,
           fontSize: 34,
-          color: C.muted,
+          color: C.inkMuted,
           opacity: interpolate(f, [20, 30], [0, 1], {...clamp, easing: ease}),
         }}
       >
-        مهام مكتملة: <span style={{fontFamily: LAT, fontWeight: 800, color: C.ok, fontSize: 40}}>{counter}</span>
+        مهام مكتملة: <span style={{fontFamily: LAT, fontWeight: 800, color: '#0FA37A', fontSize: 40}}>{counter}</span>
       </div>
     </AbsoluteFill>
   );

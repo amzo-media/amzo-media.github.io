@@ -33,9 +33,9 @@ export const Background: React.FC = () => {
   );
   return (
     <AbsoluteFill style={{background: C.bg, overflow: 'hidden'}}>
-      {orb(820 + Math.sin(t * 0.35) * 140, 420 + Math.cos(t * 0.3) * 120, 760, 'rgba(47,107,255,0.55)', 0.75)}
-      {orb(220 + Math.cos(t * 0.28) * 160, 1350 + Math.sin(t * 0.33) * 160, 820, 'rgba(150,80,255,0.5)', 0.7)}
-      {orb(560 + Math.sin(t * 0.21) * 220, 900 + Math.cos(t * 0.24) * 200, 520, 'rgba(67,198,255,0.22)', 0.6)}
+      {orb(820 + Math.sin(t * 0.35) * 140, 420 + Math.cos(t * 0.3) * 120, 760, 'rgba(70,120,255,0.22)', 1)}
+      {orb(220 + Math.cos(t * 0.28) * 160, 1350 + Math.sin(t * 0.33) * 160, 820, 'rgba(160,90,255,0.2)', 1)}
+      {orb(560 + Math.sin(t * 0.21) * 220, 900 + Math.cos(t * 0.24) * 200, 520, 'rgba(60,170,255,0.14)', 1)}
       {/* perspective grid floor */}
       <div style={{position: 'absolute', inset: 0, perspective: 900, perspectiveOrigin: '50% 30%'}}>
         <div
@@ -48,7 +48,7 @@ export const Background: React.FC = () => {
             transform: 'rotateX(78deg)',
             transformOrigin: '50% 0%',
             backgroundImage:
-              'linear-gradient(rgba(108,123,255,0.35) 2px, transparent 2px), linear-gradient(90deg, rgba(108,123,255,0.35) 2px, transparent 2px)',
+              'linear-gradient(rgba(90,90,220,0.28) 2px, transparent 2px), linear-gradient(90deg, rgba(90,90,220,0.28) 2px, transparent 2px)',
             backgroundSize: '120px 120px',
             backgroundPosition: `0px ${(f * 3) % 120}px`,
             maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 80%)',
@@ -74,19 +74,19 @@ export const Background: React.FC = () => {
               width: s,
               height: s,
               borderRadius: '50%',
-              background: i % 3 === 0 ? '#B45CFF' : '#6FD3FF',
-              boxShadow: `0 0 ${s * 4}px ${i % 3 === 0 ? '#B45CFF' : '#43C6FF'}`,
-              opacity: tw * 0.7,
+              background: i % 3 === 0 ? '#9A3CF0' : '#2E8BFF',
+              boxShadow: `0 0 ${s * 3}px ${i % 3 === 0 ? 'rgba(154,60,240,0.6)' : 'rgba(46,139,255,0.6)'}`,
+              opacity: tw * 0.45,
             }}
           />
         );
       })}
       {/* vignette */}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,0.85) 100%)'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(190,178,160,0.45) 100%)'}} />
       {/* scanlines */}
       <AbsoluteFill
         style={{
-          backgroundImage: 'repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 4px)',
+          backgroundImage: 'repeating-linear-gradient(0deg, rgba(60,50,40,0.018) 0px, rgba(60,50,40,0.018) 1px, transparent 1px, transparent 4px)',
         }}
       />
     </AbsoluteFill>
@@ -119,7 +119,7 @@ export const HUD: React.FC<{segment: number; total: number}> = ({segment, total}
       >
         <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
           <div style={{width: 18, height: 18, borderRadius: 9, background: '#FF3B5C', boxShadow: `0 0 ${10 + pulse * 18}px #FF3B5C`, opacity: 0.6 + pulse * 0.4}} />
-          <div style={{fontFamily: AR, fontWeight: 900, fontSize: 44, color: C.white, lineHeight: 1}}>
+          <div style={{fontFamily: AR, fontWeight: 900, fontSize: 44, color: C.ink, lineHeight: 1}}>
             المستقبل في{' '}
             <span style={{background: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>دقيقة</span>
           </div>
@@ -129,20 +129,20 @@ export const HUD: React.FC<{segment: number; total: number}> = ({segment, total}
             fontFamily: LAT,
             fontWeight: 700,
             fontSize: 30,
-            color: C.muted,
+            color: C.inkMuted,
             letterSpacing: 4,
             direction: 'ltr',
-            border: `2px solid ${C.line}`,
+            border: '2px solid rgba(90,90,200,0.25)',
             borderRadius: 40,
             padding: '8px 22px',
-            background: 'rgba(10,12,30,0.5)',
+            background: 'rgba(255,255,255,0.6)',
           }}
         >
-          <span style={{color: C.white}}>{String(segment).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
+          <span style={{color: C.ink}}>{String(segment).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
         </div>
       </div>
       {/* progress */}
-      <div style={{position: 'absolute', top: 206, left: 64, right: 64, height: 5, borderRadius: 3, background: 'rgba(255,255,255,0.08)', overflow: 'hidden'}}>
+      <div style={{position: 'absolute', top: 206, left: 64, right: 64, height: 5, borderRadius: 3, background: 'rgba(20,22,46,0.1)', overflow: 'hidden'}}>
         <div
           style={{
             position: 'absolute',
@@ -172,7 +172,7 @@ export const KineticLine: React.FC<{
   exitAt?: number;
   lineHeight?: number;
   times?: number[];
-}> = ({words, start, size, stagger = 4, weight = 900, color = C.white, style = 'rise', exitAt, lineHeight = 1.35, times}) => {
+}> = ({words, start, size, stagger = 4, weight = 900, color = C.ink, style = 'rise', exitAt, lineHeight = 1.35, times}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const exit = exitAt !== undefined ? interpolate(f, [exitAt, exitAt + 10], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)}) : 0;
@@ -199,7 +199,7 @@ export const KineticLine: React.FC<{
             ? `scale(${interpolate(s, [0, 1], [2.4, 1])}) translateZ(0)`
             : `translateY(${interpolate(s, [0, 1], [size * 0.9, 0])}px) rotateX(${interpolate(s, [0, 1], [-75, 0])}deg)`;
         const hlStyle: React.CSSProperties = w.hl
-          ? {background: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: `drop-shadow(0 0 ${size * 0.25}px rgba(120,110,255,0.6))`}
+          ? {background: GRAD, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: `drop-shadow(0 ${size * 0.06}px ${size * 0.18}px rgba(80,70,230,0.28))`}
           : {color};
         return (
           <span
@@ -213,7 +213,7 @@ export const KineticLine: React.FC<{
               transform: `${tr} translateY(${exit * -40}px)`,
               transformOrigin: '50% 100%',
               filter: `blur(${blur}px)`,
-              textShadow: w.hl ? undefined : '0 6px 30px rgba(0,0,0,0.6)',
+              textShadow: undefined,
               paddingBottom: size * 0.06,
               ...hlStyle,
             }}
@@ -230,10 +230,10 @@ export const KineticLine: React.FC<{
 export const Glass: React.FC<{style?: React.CSSProperties; children?: React.ReactNode; glow?: string}> = ({style, children, glow = 'rgba(108,123,255,0.35)'}) => (
   <div
     style={{
-      background: 'linear-gradient(160deg, rgba(36,42,86,0.78) 0%, rgba(14,16,36,0.86) 100%)',
+      background: 'linear-gradient(160deg, rgb(34,38,82) 0%, rgb(16,18,40) 100%)',
       border: '2px solid rgba(150,165,255,0.28)',
       borderRadius: 36,
-      boxShadow: `0 30px 80px rgba(0,0,0,0.6), 0 0 60px ${glow}, inset 0 1px 0 rgba(255,255,255,0.12)`,
+      boxShadow: `0 30px 70px rgba(40,30,90,0.35), 0 0 50px ${glow}, inset 0 1px 0 rgba(255,255,255,0.12)`,
       direction: 'rtl',
       ...style,
     }}
@@ -251,9 +251,9 @@ export const Pill: React.FC<{children: React.ReactNode; style?: React.CSSPropert
       gap: 12,
       padding: '10px 28px',
       borderRadius: 999,
-      border: `2px solid ${color}66`,
-      background: `${color}1A`,
-      color: C.white,
+      border: `2px solid ${color}88`,
+      background: `${color}22`,
+      color: C.ink,
       fontFamily: AR,
       fontWeight: 700,
       fontSize: 36,
@@ -301,8 +301,8 @@ export const CutFlash: React.FC<{at: number[]}> = ({at}) => {
   }
   if (v <= 0) return null;
   return (
-    <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen'}}>
-      <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 50%, rgba(140,150,255,${0.55 * v}) 0%, rgba(80,60,200,${0.3 * v}) 40%, transparent 75%)`}} />
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 50%, rgba(120,110,255,${0.35 * v}) 0%, rgba(150,90,255,${0.18 * v}) 40%, transparent 75%)`}} />
       <div
         style={{
           position: 'absolute',
@@ -310,13 +310,13 @@ export const CutFlash: React.FC<{at: number[]}> = ({at}) => {
           right: -200,
           top: sweep * 1920 - 60,
           height: 120,
-          background: 'linear-gradient(180deg, transparent, rgba(160,200,255,0.75), transparent)',
+          background: 'linear-gradient(180deg, transparent, rgba(90,110,255,0.55), transparent)',
           filter: 'blur(8px)',
           opacity: v,
           transform: 'rotate(-8deg)',
         }}
       />
-      <AbsoluteFill style={{background: `rgba(255,255,255,${Math.pow(v, 3) * 0.35})`}} />
+      <AbsoluteFill style={{background: `rgba(255,255,255,${Math.pow(v, 3) * 0.6})`}} />
     </AbsoluteFill>
   );
 };
