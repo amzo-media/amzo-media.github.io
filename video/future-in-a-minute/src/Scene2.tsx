@@ -35,7 +35,7 @@ const Inbox: React.FC<{f: number}> = ({f}) => {
   const urgentIdx = MAILS.map((m, i) => (m.urgent ? i : -1)).filter((i) => i >= 0);
   const normalIdx = MAILS.map((m, i) => (!m.urgent ? i : -1)).filter((i) => i >= 0);
   const sorted = [...urgentIdx, ...normalIdx];
-  const sortP = interpolate(f, [118, 140], [0, 1], {...clamp, easing: ease});
+  const sortP = interpolate(f, [T.sort, T.sort + 18], [0, 1], {...clamp, easing: ease});
   const scanY = interpolate(f, [T.scan, T.scan + 50], [-20, MAILS.length * rowH], clamp);
   const found = T.urgent.filter((u) => f >= u).length;
   return (
@@ -214,11 +214,11 @@ const Tasks: React.FC<{f: number}> = ({f}) => {
 /* ---------- 3D carousel of panels ---------- */
 const Stage: React.FC = () => {
   const f = useCurrentFrame();
-  const enter = interpolate(f, [40, 60], [0, 1], {...clamp, easing: ease});
+  const enter = interpolate(f, [T.panelA, T.panelA + 20], [0, 1], {...clamp, easing: ease});
   const panels = [
-    {from: 40, to: T.swapB, el: <Inbox f={f} />, label: 'فرز البريد'},
+    {from: T.panelA, to: T.swapB, el: <Inbox f={f} />, label: 'فرز البريد'},
     {from: T.swapB, to: T.swapC, el: <Calendar f={f} />, label: 'إدارة المواعيد'},
-    {from: T.swapC, to: 400, el: <Tasks f={f} />, label: 'تنفيذ في الخلفية'},
+    {from: T.swapC, to: 9999, el: <Tasks f={f} />, label: 'تنفيذ في الخلفية'},
   ];
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top: 760, height: 900, perspective: 1800}}>
@@ -271,8 +271,8 @@ export const Scene2: React.FC = () => {
         <KineticLine words={[{t: 'ينفذ', hl: true}, {t: 'المهام', hl: true}]} start={T.head2} size={124} style="slam" stagger={6} />
       </div>
       {/* step chips */}
-      <div style={{position: 'absolute', top: 680, width: '100%', display: 'flex', justifyContent: 'center', opacity: interpolate(f, [44, 58], [0, 1], clamp)}}>
-        <div key={step} style={{transform: `translateY(${interpolate(f - [40, T.swapB, T.swapC][step], [0, 10], [20, 0], clamp)}px)`, opacity: interpolate(f - [40, T.swapB, T.swapC][step], [0, 8], [0, 1], clamp)}}>
+      <div style={{position: 'absolute', top: 680, width: '100%', display: 'flex', justifyContent: 'center', opacity: interpolate(f, [T.panelA + 4, T.panelA + 18], [0, 1], clamp)}}>
+        <div key={step} style={{transform: `translateY(${interpolate(f - [T.panelA, T.swapB, T.swapC][step], [0, 10], [20, 0], clamp)}px)`, opacity: interpolate(f - [T.panelA, T.swapB, T.swapC][step], [0, 8], [0, 1], clamp)}}>
           <Pill color={C.violet}>
             <span style={{fontFamily: LAT, fontWeight: 800, fontSize: 28, color: C.cyan}}>0{step + 1}</span>
             {steps[step]}

@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {C, GRAD} from './theme';
 import {AR, LAT} from './fonts';
+import tl from './timeline.json';
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const ease = Easing.bezier(0.22, 1, 0.36, 1);
@@ -97,7 +98,8 @@ export const HUD: React.FC<{segment: number; total: number}> = ({segment, total}
   const f = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const inn = interpolate(f, [0, 18], [0, 1], {...clamp, easing: ease});
-  const out = interpolate(f, [1132, 1150], [1, 0], clamp);
+  const hudOut = tl.scenes.s5[0] + tl.s5.logo - 12;
+  const out = interpolate(f, [hudOut, hudOut + 16], [1, 0], clamp);
   const pulse = 0.5 + 0.5 * Math.sin(f / 4);
   return (
     <AbsoluteFill style={{opacity: inn * out, pointerEvents: 'none'}}>
@@ -169,7 +171,8 @@ export const KineticLine: React.FC<{
   style?: 'rise' | 'slam';
   exitAt?: number;
   lineHeight?: number;
-}> = ({words, start, size, stagger = 4, weight = 900, color = C.white, style = 'rise', exitAt, lineHeight = 1.35}) => {
+  times?: number[];
+}> = ({words, start, size, stagger = 4, weight = 900, color = C.white, style = 'rise', exitAt, lineHeight = 1.35, times}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const exit = exitAt !== undefined ? interpolate(f, [exitAt, exitAt + 10], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)}) : 0;
@@ -187,7 +190,7 @@ export const KineticLine: React.FC<{
     >
       {words.map((w0, i) => {
         const w: Word = typeof w0 === 'string' ? {t: w0} : w0;
-        const local = f - start - i * stagger;
+        const local = f - (times ? times[i] : start + i * stagger);
         const s = spring({frame: local, fps, config: style === 'slam' ? {damping: 14, mass: 0.7, stiffness: 180} : {damping: 18, mass: 0.8, stiffness: 120}});
         const o = interpolate(local, [0, 6], [0, 1], clamp);
         const blur = interpolate(local, [0, 9], [14, 0], clamp) + exit * 16;

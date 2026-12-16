@@ -48,7 +48,7 @@ const Bubble: React.FC<{f: number; at: number; mine?: boolean; h: number; childr
 const Chat: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const enter = spring({frame: f - 100, fps, config: {damping: 18, stiffness: 80}});
+  const enter = spring({frame: f - T.chat, fps, config: {damping: 18, stiffness: 80}});
   const approved = f >= T.tap + 4;
   const tapP = interpolate(f, [T.tap - 26, T.tap - 4], [0, 1], {...clamp, easing: ease});
   const press = interpolate(f, [T.tap - 4, T.tap, T.tap + 6], [1, 0.9, 1], clamp);
@@ -169,7 +169,7 @@ export const Scene3: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   // Muse logo: big center -> moves to top lockup
-  const move = interpolate(f, [52, 76], [0, 1], {...clamp, easing: ease});
+  const move = interpolate(f, [T.move, T.move + 24], [0, 1], {...clamp, easing: ease});
   const letters = 'Muse'.split('');
   const scale = interpolate(move, [0, 1], [2.6, 1]);
   const y = interpolate(move, [0, 1], [880, 330]);
@@ -212,7 +212,7 @@ export const Scene3: React.FC = () => {
       </div>
       <div style={{position: 'absolute', top: 718, width: '100%', display: 'flex', justifyContent: 'center', gap: 16, direction: 'rtl'}}>
         {['واتساب', 'آيفون', 'تفويض المهام'].map((c, i) => {
-          const p = interpolate(f, [T.chips + i * 5, T.chips + i * 5 + 10], [0, 1], {...clamp, easing: ease});
+          const p = interpolate(f, [T.chips[i], T.chips[i] + 10], [0, 1], {...clamp, easing: ease});
           return (
             <div key={c} style={{opacity: p, transform: `translateY(${(1 - p) * 20}px)`}}>
               <Pill style={{fontSize: 30, padding: '6px 22px'}} color={i === 0 ? '#25D366' : C.cyan}>{c}</Pill>

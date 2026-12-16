@@ -38,7 +38,7 @@ export const Main: React.FC = () => {
       })}
       <HUD segment={Math.max(seg, 1)} total={5} />
       <CutFlash at={[S.s2[0], S.s3[0], S.s4[0], S.s5[0]]} />
-      <Audio src={staticFile('sfx.wav')} />
+      <Audio src={staticFile('mix.wav')} />
     </AbsoluteFill>
   );
 };

@@ -12,13 +12,15 @@ export const Scene5: React.FC = () => {
   const logo = interpolate(f, [T.logo, T.logo + 18], [0, 1], {...clamp, easing: ease});
   const sweep = interpolate(f, [T.logo + 6, T.logo + 34], [-0.4, 1.4], clamp);
   const line = interpolate(f, [T.logo + 4, T.logo + 22], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
-  const W = T.words;
-  return (
+    return (
     <AbsoluteFill>
       <div style={{position: 'absolute', top: 470 - up * 120, left: 40, right: 40, transform: `scale(${1 - up * 0.12})`}}>
-        <KineticLine words={['كم', 'مهمة', 'من', 'مهامك', 'اليومية']} start={W[0]} size={92} style="slam" stagger={4} />
-        <KineticLine words={[{t: 'مستعد', hl: true}, {t: 'تسلّمها', hl: true}]} start={W[5]} size={130} style="slam" stagger={5} />
-        <KineticLine words={['للذكاء', 'الاصطناعي؟']} start={W[6] + 2} size={104} style="slam" stagger={5} />
+        <KineticLine words={['كم', 'مهمة', 'من', 'مهامك', 'اليومية']} start={0} times={T.words} size={92} style="slam" />
+        <KineticLine words={[{t: 'مستعد', hl: true}, {t: 'تسلّمها', hl: true}]} start={0} times={T.words2} size={130} style="slam" />
+        <KineticLine words={['للذكاء', 'الاصطناعي؟']} start={0} times={T.words3} size={104} style="slam" />
+      </div>
+      <div style={{position: 'absolute', top: 300, left: 40, right: 40, opacity: 1 - up}}>
+        <KineticLine words={['والسؤال', 'الآن...']} start={T.intro} size={62} weight={700} color={C.muted} stagger={8} />
       </div>
       {/* signature */}
       <div style={{position: 'absolute', top: 1180, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
