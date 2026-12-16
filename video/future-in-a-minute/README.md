@@ -5,7 +5,7 @@
 ## التشغيل
 ```bash
 npm install
-python3 sfx/make_sfx.py            # يقصّ التعليق من vo/take1.mp3 ويركّبه على التوقيتات، ويولّد المؤثرات، ثم يخفض الخلفية تحت الصوت، ويكتب public/mix.wav وout/stems/
+python3 sfx/mix_audio.py            # يقصّ التعليق من vo/take1.mp3 ويركّبه على التوقيتات، ويولّد المؤثرات، ثم يخفض الخلفية تحت الصوت، ويكتب public/mix.wav وout/stems/
 ffmpeg -i public/mix.wav -af loudnorm=I=-14:TP=-1 -ar 48000 public/mix_ln.wav && mv public/mix_ln.wav public/mix.wav
 npx remotion studio src/index.ts   # معاينة وتعديل
 npx remotion render src/index.ts FutureInAMinute out/al-mustaqbal-fi-daqiqa.mp4 --audio-codec=aac

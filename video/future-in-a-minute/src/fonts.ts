@@ -16,7 +16,10 @@ export const loadFonts = () => {
     faces.push(new FontFace('Cairo', `url(${staticFile(`fonts/cairo-latin-${w}-normal.woff2`)})`, {weight: String(w), unicodeRange: LATIN}));
   }
   for (const w of [500, 700, 800]) {
-    faces.push(new FontFace('Alexandria', `url(${staticFile(`fonts/alexandria-latin-${w}-normal.woff2`)})`, {weight: String(w)}));
+    faces.push(new FontFace('Alexandria', `url(${staticFile(`fonts/alexandria-latin-${w}-normal.woff2`)})`, {weight: String(w), unicodeRange: LATIN}));
+  }
+  for (const w of [700, 800, 900]) {
+    faces.push(new FontFace('Alexandria', `url(${staticFile(`fonts/alexandria-arabic-${w}-normal.woff2`)})`, {weight: String(w), unicodeRange: ARABIC}));
   }
   Promise.all(faces.map((f) => f.load().then((ff) => document.fonts.add(ff))))
     .then(() => document.fonts.ready)
@@ -29,3 +32,4 @@ export const loadFonts = () => {
 
 export const AR = "'Cairo', 'Alexandria', sans-serif";
 export const LAT = "'Alexandria', 'Cairo', sans-serif";
+export const HEAD = "'Alexandria', 'Cairo', sans-serif";

@@ -1,47 +1,55 @@
 import React from 'react';
-import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, Easing} from 'remotion';
+import {AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import tl from './timeline.json';
 import {C} from './theme';
-import {KineticLine, clamp, ease} from './components';
+import {HEAD} from './fonts';
+import {Cutout, Headline, Tape, clamp, ease} from './components';
 
 const T = tl.s5;
 
 export const Scene5: React.FC = () => {
   const f = useCurrentFrame();
-  const up = interpolate(f, [T.logo - 6, T.logo + 14], [0, 1], {...clamp, easing: ease});
-  const logo = interpolate(f, [T.logo, T.logo + 18], [0, 1], {...clamp, easing: ease});
-  const sweep = interpolate(f, [T.logo + 6, T.logo + 34], [-0.4, 1.4], clamp);
-  const line = interpolate(f, [T.logo + 4, T.logo + 22], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
-    return (
+  const {fps} = useVideoConfig();
+  const card = spring({frame: f - T.logo + 4, fps, config: {damping: 15, stiffness: 110}});
+  const logo = interpolate(f, [T.logo + 6, T.logo + 18], [0, 1], {...clamp, easing: ease});
+  const line = interpolate(f, [T.logo + 12, T.logo + 26], [0, 1], {...clamp, easing: ease});
+  const tag = interpolate(f, [T.logo + 18, T.logo + 30], [0, 1], {...clamp, easing: ease});
+  const qUp = interpolate(f, [T.logo - 8, T.logo + 8], [0, 1], {...clamp, easing: ease});
+  return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', top: 470 - up * 120, left: 40, right: 40, transform: `scale(${1 - up * 0.12})`}}>
-        <KineticLine words={['كم', 'مهمة', 'من', 'مهامك', 'اليومية']} start={0} times={T.words} size={92} style="slam" />
-        <KineticLine words={[{t: 'مستعد', hl: true}, {t: 'تسلّمها', hl: true}]} start={0} times={T.words2} size={130} style="slam" />
-        <KineticLine words={['للذكاء', 'الاصطناعي؟']} start={0} times={T.words3} size={104} style="slam" />
+      <div style={{position: 'absolute', top: 300, right: 64, left: 64, opacity: 1 - qUp}}>
+        <Headline words={[{t: 'والسؤال الآن...', label: true}]} start={T.intro} size={60} />
       </div>
-      <div style={{position: 'absolute', top: 300, left: 40, right: 40, opacity: 1 - up}}>
-        <KineticLine words={['والسؤال', 'الآن...']} start={T.intro} size={62} weight={700} color={C.inkMuted} stagger={8} />
+      <div style={{position: 'absolute', top: 470, right: 64, left: 64, opacity: 1 - qUp, transform: `translateY(${qUp * -60}px)`}}>
+        <Headline words={['كم', 'مهمة', 'من', 'مهامك', 'اليومية']} start={0} times={T.words} size={96} />
+        <Headline words={[{t: 'مستعد تسلّمها', hl: true}]} start={0} times={[T.words2[0]]} size={124} />
+        <Headline words={['للذكاء', 'الاصطناعي؟']} start={0} times={T.words3} size={104} />
       </div>
-      {/* signature */}
-      <div style={{position: 'absolute', top: 1180, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <div style={{width: 520 * line, height: 3, background: 'linear-gradient(90deg, transparent, #6C7BFF, #B45CFF, transparent)', marginBottom: 70, boxShadow: '0 0 20px #6C7BFF'}} />
-        <div style={{position: 'relative', width: 500, height: 178, opacity: logo, transform: `translateY(${(1 - logo) * 40}px) scale(${0.9 + logo * 0.1})`, filter: `blur(${(1 - logo) * 12}px) drop-shadow(0 10px ${20 * logo}px rgba(60,50,160,0.25))`}}>
-          <Img src={staticFile('logo-white.png')} style={{width: 500, height: 178, filter: 'brightness(0)'}} />
-          {/* light sweep masked by logo */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: `linear-gradient(100deg, transparent ${sweep * 100 - 15}%, rgba(90,110,255,0.95) ${sweep * 100}%, transparent ${sweep * 100 + 15}%)`,
-              maskImage: `url(${staticFile('logo-white.png')})`,
-              WebkitMaskImage: `url(${staticFile('logo-white.png')})`,
-              maskSize: '100% 100%',
-              WebkitMaskSize: '100% 100%',
-              
-            }}
-          />
+      <Cutout src="hand" x={560} y={1060} w={560} at={T.words3[1] + 4} rot={6} outAt={T.logo - 10} />
+      {/* end card */}
+      {f >= T.logo - 6 && (
+        <div
+          style={{
+            position: 'absolute',
+            left: 90,
+            top: 640,
+            width: 900,
+            height: 760,
+            transform: `translateY(${(1 - card) * 1400}px) rotate(${(1 - card) * 12 - 1.5}deg)`,
+            filter: 'drop-shadow(0 24px 30px rgba(70,45,15,0.35))',
+          }}
+        >
+          <div style={{position: 'absolute', inset: 0, background: '#F6EEDD', backgroundImage: `url(${staticFile('tex/paper.jpg')})`, backgroundBlendMode: 'multiply', backgroundSize: 'cover', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+            <Img src={staticFile('logo-white.png')} style={{width: 540, filter: 'brightness(0)', opacity: logo, transform: `scale(${0.9 + logo * 0.1})`}} />
+            <div style={{width: 520 * line, height: 4, background: C.ink, margin: '56px 0 40px', borderRadius: 2}} />
+            <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 52, color: C.ink, direction: 'rtl', opacity: tag, transform: `translateY(${(1 - tag) * 20}px)`}}>
+              المستقبل في <span style={{background: C.marker, padding: '0 14px'}}>دقيقة</span>
+            </div>
+          </div>
+          <Tape x={-40} y={-10} w={200} rot={-35} at={T.logo + 6} seed={3} />
+          <Tape x={760} y={-10} w={200} rot={35} at={T.logo + 8} seed={4} />
         </div>
-      </div>
+      )}
     </AbsoluteFill>
   );
 };

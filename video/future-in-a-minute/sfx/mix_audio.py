@@ -18,14 +18,14 @@ def load(path, af=None):
         _, x = wavfile.read(tmp.name)
     return x.astype(np.float64) / 32768.0
 
-S = {k: load(os.path.join(EL, f'{k}.mp3')) for k in ['whoosh_1', 'whoosh_2', 'whoosh_3', 'whoosh_4', 'impact_1', 'impact_2', 'impact_3', 'pop', 'chime', 'riser', 'logo', 'tap']}
+S = {k: load(os.path.join(EL, f'{k}.mp3')) for k in ['whoosh_1', 'whoosh_2', 'whoosh_3', 'whoosh_4', 'impact_1', 'impact_2', 'impact_3', 'pop', 'chime', 'riser', 'logo', 'tap', 'paper_1', 'paper_2', 'slap_1', 'slap_2', 'stamp_1', 'stamp_2']}
 for k in S:  # peak-normalise every sample so gains below are comparable
     S[k] = S[k] / (np.abs(S[k]).max() + 1e-9)
 
 FX = np.zeros((N, 2))
 def put(name, t, gain, align='start'):
     x = S[name] * gain
-    if align == 'peak':  # place so the loudest point lands on t (whooshes)
+    if align == 'peak':  # place so the loudest point lands on t
         t = t - np.argmax(np.abs(x).sum(1)) / SR
     i = int(t * SR)
     if i < 0: x = x[-i:]; i = 0
@@ -33,42 +33,59 @@ def put(name, t, gain, align='start'):
     FX[i:i + len(x)] += x
 
 sec = lambda sc, fr: (tl['scenes'][sc][0] + fr) / FPS
+_n = [0]
+def slap(t, g=0.45):
+    _n[0] += 1; put(f'slap_{_n[0] % 2 + 1}', t, g)
+def paper(t, g=0.6):
+    _n[0] += 1; put(f'paper_{_n[0] % 2 + 1}', t, g, 'peak')
+def stamp(t, g=0.55):
+    _n[0] += 1; put(f'stamp_{_n[0] % 2 + 1}', t, g)
 
-# scene transitions: real whoosh peaking on the cut + soft impact
+# scene cuts: kraft-paper sheet sweeps across -> paper swoosh + a soft air whoosh underneath
 for n, k in enumerate(['s2', 's3', 's4', 's5']):
     t = tl['scenes'][k][0] / FPS
-    put(f'whoosh_{n % 4 + 1}', t, 0.55, 'peak')
-    put(f'impact_{n % 3 + 1}', t, 0.30)
-# S1: headline hit + notification pops
-put('impact_1', sec('s1', tl['s1']['head2']), 0.28)
+    paper(t, 0.75)
+    put(f'whoosh_{n % 4 + 1}', t, 0.22, 'peak')
+# S1
+slap(sec('s1', 3), 0.5); slap(sec('s1', 15), 0.4)
 for i, fr in enumerate(tl['s1']['notifs']):
-    put('pop', sec('s1', fr), 0.30 - i * 0.012)
+    slap(sec('s1', fr + 2), 0.42 - i * 0.015)
 # S2
-put('whoosh_2', sec('s2', tl['s2']['panelA'] + 8), 0.22, 'peak')
+slap(sec('s2', tl['s2']['icon'] + 1), 0.35)
+slap(sec('s2', 51), 0.45)
+paper(sec('s2', tl['s2']['panelA'] + 4), 0.45)
 for fr in tl['s2']['urgent']:
-    put('pop', sec('s2', fr), 0.28)
-put('whoosh_3', sec('s2', tl['s2']['swapB'] + 6), 0.25, 'peak')
+    stamp(sec('s2', fr), 0.55)
+paper(sec('s2', tl['s2']['swapB'] + 4), 0.5)
 for fr in tl['s2']['events']:
-    put('pop', sec('s2', fr), 0.2)
-put('whoosh_4', sec('s2', tl['s2']['swapC'] + 6), 0.25, 'peak')
+    slap(sec('s2', fr + 2), 0.3)
+paper(sec('s2', tl['s2']['swapC'] + 4), 0.5)
 for fr in tl['s2']['tasks']:
     put('tap', sec('s2', fr), 0.22)
 # S3
-put('whoosh_1', sec('s3', tl['s3']['move'] + 12), 0.22, 'peak')
+for i in range(4):
+    slap(sec('s3', tl['s3']['muse'] + i * 5 + 2), 0.35)
+put('whoosh_1', sec('s3', tl['s3']['move'] + 12), 0.15, 'peak')
+slap(sec('s3', tl['s3']['head'] + 15), 0.4)
+paper(sec('s3', 150 + 8), 0.5)
 for fr in tl['s3']['chips']:
-    put('pop', sec('s3', fr), 0.18)
-put('whoosh_2', sec('s3', tl['s3']['chat'] + 10), 0.25, 'peak')
+    slap(sec('s3', fr + 1), 0.35)
 for fr in (tl['s3']['m1'], tl['s3']['m2'], tl['s3']['card'], tl['s3']['m3']):
-    put('pop', sec('s3', fr), 0.3)
+    put('pop', sec('s3', fr), 0.26)
 put('tap', sec('s3', tl['s3']['tap']), 0.5)
-put('chime', sec('s3', tl['s3']['tap'] + 4), 0.35)
-# S4: riser into the ? -> check, then hit + chime
+put('chime', sec('s3', tl['s3']['tap'] + 4), 0.3)
+# S4: ? gets crumpled away -> paper disc slaps down -> stamp
+slap(sec('s4', 9), 0.45)
 riser_len = len(S['riser']) / SR
-put('riser', sec('s4', tl['s4']['morph']) - riser_len, 0.3)
-put('impact_2', sec('s4', tl['s4']['morph']), 0.45)
-put('chime', sec('s4', tl['s4']['morph'] + 6), 0.3)
-# S5: logo reveal
-put('logo', sec('s5', tl['s5']['logo']) - 0.15, 0.5)
+put('riser', sec('s4', tl['s4']['morph']) - riser_len, 0.18)
+paper(sec('s4', tl['s4']['morph']), 0.5)
+put('impact_2', sec('s4', tl['s4']['morph'] + 2), 0.35)
+put('chime', sec('s4', tl['s4']['morph'] + 10), 0.25)
+stamp(sec('s4', tl['s4']['morph'] + 20), 0.6)
+# S5
+slap(sec('s5', tl['s5']['words3'][1] + 5), 0.4)
+paper(sec('s5', tl['s5']['logo'] + 2), 0.55)
+put('logo', sec('s5', tl['s5']['logo'] + 6) - 0.15, 0.45)
 
 # ---------- voiceover ----------
 VO = np.zeros(N)
