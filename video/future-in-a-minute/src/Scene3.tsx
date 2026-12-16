@@ -6,7 +6,7 @@ import {AR, HEAD, LAT} from './fonts';
 import {Check, Cutout, Headline, clamp, ease, torn} from './components';
 
 const T = tl.s3;
-const PHONE_IN = 150;
+const PHONE_IN = T.chat;
 
 const grow = (f: number, at: number, h: number) => interpolate(f, [at, at + 9], [0, h], {...clamp, easing: ease});
 

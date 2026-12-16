@@ -25,7 +25,10 @@ export const Scene5: React.FC = () => {
         <Headline words={[{t: 'مستعد تسلّمها', hl: true}]} start={0} times={[T.words2[0]]} size={124} />
         <Headline words={['للذكاء', 'الاصطناعي؟']} start={0} times={T.words3} size={104} />
       </div>
-      <Cutout src="hand" x={560} y={1060} w={560} at={T.words3[1] + 4} rot={6} outAt={T.logo - 10} />
+      <div style={{position: 'absolute', top: 1210, right: 64, left: 64, opacity: 1 - qUp}}>
+        <Headline words={[{t: 'قول لي بالتعليقات', label: true}]} start={T.cta} size={54} />
+      </div>
+      <Cutout src="hand" x={560} y={1320} w={560} at={T.words3[1] + 4} rot={6} outAt={T.logo - 10} />
       {/* end card */}
       {f >= T.logo - 6 && (
         <div

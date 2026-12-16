@@ -208,7 +208,7 @@ export const Scene2: React.FC = () => {
         <Headline words={[{t: 'ينفذ المهام', hl: true}]} start={T.head2} size={128} />
       </div>
       <Stage />
-      <Cutout src="mail" x={30} y={680} w={400} at={50} rot={-8} style={{zIndex: 8}} />
+      <Cutout src="mail" x={30} y={680} w={400} at={T.panelA - 14} rot={-8} style={{zIndex: 8}} />
       {handIn > 0 && handOut < 1 && (
         <div style={{position: 'absolute', left: 935 + (1 - handIn) * 500 + handOut * 500, top: hy - 30, width: 470, zIndex: 9, filter: 'drop-shadow(0 14px 16px rgba(70,45,15,0.35))', transform: `rotate(${Math.sin(f / 6) * 1.5}deg)`}}>
           <Img src={staticFile('cut/hand.png')} style={{width: '100%'}} />
