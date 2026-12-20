@@ -506,8 +506,10 @@ const works=[
 ];
 const PHOTOS='https://drive.google.com/drive/folders/1SHYQgj7x71IbXdo_I60RgyWLHjZGFrB4';
 const pad=n=>String(n).padStart(2,'0');
-const TOP=[10,8,15,16,9,23];
-const ordered=[...TOP.map(p=>works.find(w=>w[0]===p)),...works.filter(w=>!TOP.includes(w[0]))];
+const HIDE=[8]; /* temporarily hidden (until 2026-12-27): King Abdullah Foundation */
+const TOP=[10,8,15,16,9,23].filter(p=>!HIDE.includes(p));
+const shown=works.filter(w=>!HIDE.includes(w[0]));
+const ordered=[...TOP.map(p=>shown.find(w=>w[0]===p)),...shown.filter(w=>!TOP.includes(w[0]))];
 const card=([p,t,id],i)=>`<a class="work" href="${D}${id}/view" target="_blank" rel="noopener">
     <div class="thumb"><img src="w/w-${pad(p)}.jpg" alt="${t}" loading="${i<6?'eager':'lazy'}"><span class="no">${pad(i+1)}</span></div>
     <div><h3>${t}</h3><span class="watch">شاهد الفيديو ←</span></div>
@@ -519,7 +521,7 @@ tg.addEventListener('click',()=>{const open=more.hidden;more.hidden=!open;tg.set
 tg.textContent='عرض كل الأعمال ('+ordered.length+')';
 
 /* slide viewer: all 28 profile pages */
-const slides=[...Array(28).keys()].map(i=>i+1);
+const slides=[...Array(28).keys()].map(i=>i+1).filter(n=>!HIDE.includes(n));
 const links=Object.fromEntries(works.map(([p,,id])=>[p,D+id+'/view']));links[26]=PHOTOS;
 const v=document.getElementById('viewer'),img=document.getElementById('vImg'),cnt=document.getElementById('vCount'),watch=document.getElementById('vWatch');
 let idx=0,lastFocus=null;
