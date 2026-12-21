@@ -483,6 +483,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <script>
 const D='https://drive.google.com/file/d/';
 const works=[
+  [29,'King Salman Global Academy for Arabic Language – Riyadh International Book Fair 2026','1eL1oXzTxZmrgx4s2kBkwodYJOCBvvrjN'],
   [10,'Riyadh Air Aircraft Unveiling Ceremony','1I06PPtA-4KOfCFX7TK030RZewlb_X8SK'],
   [8,'King Abdullah bin Abdulaziz Foundation for Developmental Housing','1UxxoZPvnXgoJH9c4UCqfWnusmUi5KjwM'],
   [9,'Saudi Industrial Development Fund – SIDF','15WAPWBGW2m45FQd_sKVlFRSySQ5qvJbQ'],
@@ -505,7 +506,7 @@ const works=[
 const PHOTOS='https://drive.google.com/drive/folders/1SHYQgj7x71IbXdo_I60RgyWLHjZGFrB4';
 const pad=n=>String(n).padStart(2,'0');
 const HIDE=[8]; /* temporarily hidden (until 2026-12-27): King Abdullah Foundation */
-const TOP=[10,8,15,16,9,23].filter(p=>!HIDE.includes(p));
+const TOP=[10,29,8,15,16,9,23].filter(p=>!HIDE.includes(p));
 const shown=works.filter(w=>!HIDE.includes(w[0]));
 const ordered=[...TOP.map(p=>shown.find(w=>w[0]===p)),...shown.filter(w=>!TOP.includes(w[0]))];
 const card=([p,t,id],i)=>`<a class="work" href="${D}${id}/view" target="_blank" rel="noopener">
