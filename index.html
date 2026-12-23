@@ -507,7 +507,7 @@ const works=[
 ];
 const PHOTOS='https://drive.google.com/drive/folders/1SHYQgj7x71IbXdo_I60RgyWLHjZGFrB4';
 const pad=n=>String(n).padStart(2,'0');
-const HIDE=[8]; /* temporarily hidden (until 2026-12-27): King Abdullah Foundation */
+const HIDE=[]; /* works to hide temporarily, by page number */
 const TOP=[10,29,8,15,16,9,23].filter(p=>!HIDE.includes(p));
 const shown=works.filter(w=>!HIDE.includes(w[0]));
 const ordered=[...TOP.map(p=>shown.find(w=>w[0]===p)),...shown.filter(w=>!TOP.includes(w[0]))];
