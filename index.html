@@ -276,56 +276,53 @@ section{padding-block:clamp(64px,9vw,110px)}
 /* ===== Year of Water 2027 mode (auto: 2027-01-01 → 2027-12-31, Riyadh time) =====
    Placeholder water palette until the official Year of Water guideline colours are applied. */
 .water-bar,.water-drop,.water-ring,.water-only{display:none}
-html.water{--accent:#3cc3e6;--accent-deep:#0b4a6e;--w-deep:#062a40;--w-light:#a9ecfa}
-html.water .btn:hover{background:#6fd6f0}
-html.water .btn{color:#03202f}
-html.water .exp-list .tag,html.water .exp .tag{color:#03202f}
-html.water .services article.cta{background:linear-gradient(160deg,#0a3550,var(--surface))}
+html.water{--w-deep:#0d0b09;--w-light:#f3ece3}
+html.water .services article.cta{background:linear-gradient(160deg,rgba(232,131,42,.22),rgba(255,255,255,.04))}
 html.water .lens .num,html.water .finale p{color:var(--fg)}
 html.water .water-only{display:revert}
 html.water .water-hide{display:none}
 .water .water-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  background:linear-gradient(90deg,var(--w-deep),#0b4a6e 50%,var(--w-deep));color:var(--w-light);font-family:var(--display);font-size:13px;letter-spacing:.02em;text-align:center;position:relative;overflow:hidden}
-.water .water-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(169,236,250,.18) 50%,transparent 70%);transform:translateX(-100%);animation:wshine 6s ease-in-out infinite}
+  background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.12);color:var(--w-light);font-family:var(--display);font-size:13px;letter-spacing:.02em;text-align:center;position:relative;overflow:hidden}
+.water .water-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);transform:translateX(-100%);animation:wshine 6s ease-in-out infinite}
 @keyframes wshine{60%,100%{transform:translateX(100%)}}
-.water .water-bar svg{width:14px;height:14px;flex:none;fill:var(--w-light)}
+.water .water-bar svg{width:14px;height:14px;flex:none;fill:rgba(255,255,255,.85)}
 .water .water-bar b{color:#fff;font-weight:700}
 /* hero: drop + ripples replace the letterbox */
 .water.mo .bars{display:none!important}
 .water .water-drop{display:block;position:absolute;z-index:4;left:50%;top:-40px;width:22px;height:30px;margin-left:-11px;pointer-events:none;
-  background:radial-gradient(circle at 35% 35%,#e9fbff,#3cc3e6 55%,#0b4a6e);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:rotate(180deg) ;opacity:0}
-.water .water-ring{display:block;position:absolute;z-index:4;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid rgba(169,236,250,.85);opacity:0;pointer-events:none}
+  background:radial-gradient(circle at 35% 30%,#ffffff,rgba(255,255,255,.55) 40%,rgba(255,255,255,.12) 75%);box-shadow:inset 0 -3px 6px rgba(255,255,255,.4),0 0 12px rgba(255,255,255,.35);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:rotate(180deg) ;opacity:0}
+.water .water-ring{display:block;position:absolute;z-index:4;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);opacity:0;pointer-events:none}
 .water.mo .water-drop{animation:wdrop .75s cubic-bezier(.55,0,.9,.4) .1s both}
 @keyframes wdrop{0%{opacity:1;top:-40px}92%{opacity:1;top:calc(50% - 15px)}100%{opacity:0;top:calc(50% - 15px)}}
 .water.mo .water-ring{animation:wring 1.8s cubic-bezier(.2,.7,.2,1) both}
 .water.mo .water-ring.r1{animation-delay:.82s}.water.mo .water-ring.r2{animation-delay:1.02s}.water.mo .water-ring.r3{animation-delay:1.24s}
 @keyframes wring{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(34)}}
 .water.mo .hero-img{animation:wreveal 1.9s cubic-bezier(.2,.7,.2,1) .8s both}
-@keyframes wreveal{from{clip-path:circle(0% at 50% 50%);filter:brightness(.4) saturate(.6) hue-rotate(160deg)}to{clip-path:circle(150% at 50% 50%);filter:none}}
+@keyframes wreveal{from{clip-path:circle(0% at 50% 50%);filter:brightness(.4) blur(4px)}to{clip-path:circle(150% at 50% 50%);filter:none}}
 .water.mo .hero-copy>:nth-child(1){animation-delay:1.3s}.water.mo .hero h1 .ln:nth-child(1)>span{animation-delay:1.45s}.water.mo .hero h1 .ln:nth-child(2)>span{animation-delay:1.6s}
 .water.mo .hero-copy>:nth-child(3){animation-delay:1.8s}.water.mo .hero-copy>:nth-child(4){animation-delay:1.95s}
 .water.mo .hero-vf{animation-delay:1.5s}
-.water .hero::after{background:linear-gradient(270deg,var(--bg) 30%,color-mix(in srgb,var(--bg) 55%,transparent) 62%,transparent),radial-gradient(70% 90% at 100% 0%,color-mix(in srgb,#0b4a6e 60%,transparent),transparent 60%)}
-html[dir="ltr"].water .hero::after{background:linear-gradient(90deg,var(--bg) 30%,color-mix(in srgb,var(--bg) 55%,transparent) 62%,transparent),radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,#0b4a6e 60%,transparent),transparent 60%)}
+.water .hero::after{background:linear-gradient(270deg,var(--bg) 30%,color-mix(in srgb,var(--bg) 55%,transparent) 62%,transparent),radial-gradient(70% 90% at 100% 0%,color-mix(in srgb,var(--accent-deep) 55%,transparent),transparent 60%)}
+html[dir="ltr"].water .hero::after{background:linear-gradient(90deg,var(--bg) 30%,color-mix(in srgb,var(--bg) 55%,transparent) 62%,transparent),radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--accent-deep) 55%,transparent),transparent 60%)}
 /* finale: subtle wave line */
-.water .finale{position:relative;background:radial-gradient(60% 80% at 50% 100%,rgba(11,74,110,.35),transparent 70%)}
+.water .finale{position:relative}
 @media (prefers-reduced-motion:reduce){.water .water-drop,.water .water-ring{display:none}.water .water-bar::after{animation:none}}
 
 /* ===== Year of Water: liquid glass layer ===== */
 .water-caustics{display:none}
-html.water .water-caustics{display:block;position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.75;filter:blur(16px) saturate(1.4)}
-html.water body{background:#04121c}
+html.water .water-caustics{display:block;position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.5;filter:blur(16px)}
+html.water body{background:var(--bg)}
 html.water main,html.water footer{position:relative;z-index:1}
-html.water{--bg:#04121c;--surface:rgba(18,46,64,.32);--line:rgba(169,236,250,.14)}
-html.water .band{background:rgba(10,40,58,.28);border-color:rgba(169,236,250,.10)}
+html.water{--surface:rgba(255,255,255,.035);--line:rgba(255,255,255,.10)}
+html.water .band{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.08)}
 html.water .hero::after{opacity:.92}
 /* glass recipe */
 html.water .work,html.water .services article,html.water .gear article,html.water .card,html.water .exp-list li,html.water .values>div,html.water .nav,html.water .lens button,html.water .btn.ghost,html.water .nav-ico,html.water .lang{
   --g-bg:rgba(255,255,255,.055);
-  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 38%,rgba(255,255,255,.04) 70%,rgba(169,236,250,.08)),var(--g-bg);
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 38%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.07)),var(--g-bg);
   -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
   border:1px solid rgba(255,255,255,.16);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 22px rgba(169,236,250,.06),0 18px 40px -18px rgba(0,0,0,.6)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 22px rgba(255,255,255,.04),0 18px 40px -18px rgba(0,0,0,.6)}
 html.water .nav{border-width:0 0 1px;border-radius:0}
 html.water .work{padding:10px 10px 14px;border-radius:24px;gap:12px;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
 html.water .work>div:last-child{padding-inline:6px}
@@ -343,12 +340,11 @@ html.water .exp-list li{padding:18px;border-radius:18px;border-top:1px solid rgb
 html.water .values{border-top:0;gap:12px}
 html.water .values div,html.water .values div+div{padding:20px;border-radius:18px;border-left:1px solid rgba(255,255,255,.16)}
 html.water .gear li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
-html.water .marquee img{filter:drop-shadow(0 0 10px rgba(169,236,250,.15))}
-html.water .trust{border-color:rgba(169,236,250,.10)}
-html.water .btn:not(.ghost){box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px -8px rgba(60,195,230,.6)}
+html.water .trust{border-color:rgba(255,255,255,.08)}
+html.water .btn:not(.ghost){box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px -8px rgba(232,131,42,.55)}
 html.water .contact-bg{opacity:.35}
 @media (max-width:900px){html.water .values div,html.water .values div+div{border-bottom:1px solid rgba(255,255,255,.16)}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.water .work,html.water .services article,html.water .card{--g-bg:rgba(18,46,64,.85)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.water .work,html.water .services article,html.water .card{--g-bg:rgba(30,26,22,.9)}}
 @media (prefers-reduced-motion:reduce){html.water .water-caustics{display:none}html.water .work:hover img,html.water .lens button:hover img{filter:none}}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px}
@@ -708,7 +704,7 @@ function f(){if(!run)return;t+=0.012;const d=img.data;let k=0;
 for(let j=0;j<H;j++){const v=j/H*6;for(let i=0;i<W;i++){const u=i/W*10;
 let s=Math.sin(u+t*1.3)+Math.sin(v*1.7-t*1.1)+Math.sin((u+v)*0.8+t*0.9)+Math.sin(Math.hypot(u-5,v-3)*1.6-t*1.6);
 s=Math.pow(Math.max(0,1-Math.abs(s)*0.55),3);
-d[k++]=20+s*90;d[k++]=60+s*170;d[k++]=90+s*165;d[k++]=255}}
+d[k++]=10+s*150;d[k++]=9+s*138;d[k++]=8+s*120;d[k++]=255}}
 x.putImageData(img,0,0);setTimeout(()=>requestAnimationFrame(f),33)}
 requestAnimationFrame(f);})();
 </script><!-- End Cloudflare Web Analytics -->
