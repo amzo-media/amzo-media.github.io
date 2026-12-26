@@ -310,6 +310,46 @@ html[dir="ltr"].water .hero::after{background:linear-gradient(90deg,var(--bg) 30
 /* finale: subtle wave line */
 .water .finale{position:relative;background:radial-gradient(60% 80% at 50% 100%,rgba(11,74,110,.35),transparent 70%)}
 @media (prefers-reduced-motion:reduce){.water .water-drop,.water .water-ring{display:none}.water .water-bar::after{animation:none}}
+
+/* ===== Year of Water: liquid glass layer ===== */
+.water-caustics{display:none}
+html.water .water-caustics{display:block;position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.75;filter:blur(16px) saturate(1.4)}
+html.water body{background:#04121c}
+html.water main,html.water footer{position:relative;z-index:1}
+html.water{--bg:#04121c;--surface:rgba(18,46,64,.32);--line:rgba(169,236,250,.14)}
+html.water .band{background:rgba(10,40,58,.28);border-color:rgba(169,236,250,.10)}
+html.water .hero::after{opacity:.92}
+/* glass recipe */
+html.water .work,html.water .services article,html.water .gear article,html.water .card,html.water .exp-list li,html.water .values>div,html.water .nav,html.water .lens button,html.water .btn.ghost,html.water .nav-ico,html.water .lang{
+  --g-bg:rgba(255,255,255,.055);
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 38%,rgba(255,255,255,.04) 70%,rgba(169,236,250,.08)),var(--g-bg);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 22px rgba(169,236,250,.06),0 18px 40px -18px rgba(0,0,0,.6)}
+html.water .nav{border-width:0 0 1px;border-radius:0}
+html.water .work{padding:10px 10px 14px;border-radius:24px;gap:12px;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+html.water .work>div:last-child{padding-inline:6px}
+html.water .work .thumb{border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html.water .work::before{content:"";position:absolute;inset:-40% -60%;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);transform:translateX(-60%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+html.water .work:hover{transform:translateY(-4px)}
+html.water .work:hover::before{transform:translateX(60%)}
+html.water .work:hover img{transform:scale(1.03);filter:url(#wwave)}
+html.water .lens button{padding:6px;border-radius:18px}
+html.water .lens img{border-radius:13px}
+html.water .lens button:hover img{filter:url(#wwave)}
+html.water .services{background:none;border:0;gap:12px}
+html.water .services article{border-radius:20px}
+html.water .exp-list li{padding:18px;border-radius:18px;border-top:1px solid rgba(255,255,255,.16)}
+html.water .values{border-top:0;gap:12px}
+html.water .values div,html.water .values div+div{padding:20px;border-radius:18px;border-left:1px solid rgba(255,255,255,.16)}
+html.water .gear li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+html.water .marquee img{filter:drop-shadow(0 0 10px rgba(169,236,250,.15))}
+html.water .trust{border-color:rgba(169,236,250,.10)}
+html.water .btn:not(.ghost){box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px -8px rgba(60,195,230,.6)}
+html.water .contact-bg{opacity:.35}
+@media (max-width:900px){html.water .values div,html.water .values div+div{border-bottom:1px solid rgba(255,255,255,.16)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.water .work,html.water .services article,html.water .card{--g-bg:rgba(18,46,64,.85)}}
+@media (prefers-reduced-motion:reduce){html.water .water-caustics{display:none}html.water .work:hover img,html.water .lens button:hover img{filter:none}}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px}
 
@@ -329,6 +369,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('mo')</script>
 
 <script>(function(){var d=new Date(),a=new Date('2027-01-01T00:00:00+03:00'),b=new Date('2028-01-01T00:00:00+03:00');if((d>=a&&d<b)||window.FORCE_WATER||location.hash==='#water')document.documentElement.classList.add('water')})()</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="wwave" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="6s" values="0.012 0.03;0.018 0.04;0.012 0.03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<canvas class="water-caustics" id="caustics" aria-hidden="true"></canvas>
 <div class="water-bar" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.4 4.4-6.5 8.2-6.5 11.6a6.5 6.5 0 0 0 13 0C18.5 10.7 15.4 6.9 12 2.5z"/></svg><span><b>٢٠٢٧ عام الماء</b> · نحتفي مع المملكة بعام الماء</span></div>
 <header class="nav">
   <div class="wrap">
@@ -657,6 +699,18 @@ const f=()=>{const ms=performance.now()-t0,fr=Math.floor(ms/1000*25)%25,sec=Math
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(f);})();
 </script>
 
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4cd431de0034dcbb9432980d78c3204"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4cd431de0034dcbb9432980d78c3204"}'>
+/* water caustics background (only in Year of Water mode) */
+(()=>{const root=document.documentElement;if(!root.classList.contains('water')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const c=document.getElementById('caustics');if(!c)return;const W=96,H=54;c.width=W;c.height=H;const x=c.getContext('2d');const img=x.createImageData(W,H);let t=0,run=true;
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(f)});
+function f(){if(!run)return;t+=0.012;const d=img.data;let k=0;
+for(let j=0;j<H;j++){const v=j/H*6;for(let i=0;i<W;i++){const u=i/W*10;
+let s=Math.sin(u+t*1.3)+Math.sin(v*1.7-t*1.1)+Math.sin((u+v)*0.8+t*0.9)+Math.sin(Math.hypot(u-5,v-3)*1.6-t*1.6);
+s=Math.pow(Math.max(0,1-Math.abs(s)*0.55),3);
+d[k++]=20+s*90;d[k++]=60+s*170;d[k++]=90+s*165;d[k++]=255}}
+x.putImageData(img,0,0);setTimeout(()=>requestAnimationFrame(f),33)}
+requestAnimationFrame(f);})();
+</script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
